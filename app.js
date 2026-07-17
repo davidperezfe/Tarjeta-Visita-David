@@ -1,28 +1,62 @@
-const shareButton=document.getElementById("shareButton");
-const saveButton=document.getElementById("saveButton");
-const standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-if(!standalone)document.body.classList.add("browser-mode");
+const shareButton = document.getElementById("shareButton");
+const downloadButton = document.getElementById("downloadButton");
+const status = document.getElementById("status");
 
-async function getVCardFile(){
-  const response=await fetch("david-perez-fernandez.vcf");
-  const blob=await response.blob();
-  return new File([blob],"David-Perez-Fernandez.vcf",{type:"text/vcard"});
+const vcfUrl = new URL("david-perez-fernandez.vcf", window.location.href).href;
+
+async function getVCardFile() {
+  const response = await fetch(vcfUrl, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error("No se ha podido abrir la tarjeta de contacto.");
+  }
+
+  const blob = await response.blob();
+  return new File(
+    [blob],
+    "David-Perez-Fernandez.vcf",
+    { type: "text/vcard" }
+  );
 }
-shareButton.addEventListener("click",async()=>{
-  try{
-    const file=await getVCardFile();
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"David Pérez Fernández",text:"Contacto profesional de David Pérez Fernández"});
+
+shareButton.addEventListener("click", async () => {
+  status.textContent = "";
+
+  try {
+    const file = await getVCardFile();
+
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      await navigator.share({
+        title: "Contacto de David Pérez Fernández",
+        text: "Tarjeta de contacto de David Pérez Fernández",
+        files: [file]
+      });
       return;
     }
-    if(navigator.share){
-      await navigator.share({title:"David Pérez Fernández",text:"Contacto profesional de David Pérez Fernández",url:window.location.href});
+
+    if (navigator.share) {
+      await navigator.share({
+        title: "Contacto de David Pérez Fernández",
+        text: "Abre la tarjeta y guarda el contacto.",
+        url: vcfUrl
+      });
       return;
     }
-    saveButton.click();
-  }catch(error){
-    if(error&&error.name==="AbortError")return;
-    saveButton.click();
+
+    window.location.href = vcfUrl;
+  } catch (error) {
+    if (error && error.name === "AbortError") return;
+
+    downloadButton.style.display = "block";
+    status.textContent = "Pulsa «Guardar contacto» para abrir la ficha.";
   }
 });
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"))}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service-worker.js").catch(() => {});
+  });
+}
