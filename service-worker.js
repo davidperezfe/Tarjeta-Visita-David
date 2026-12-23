@@ -1,8 +1,8 @@
-const CACHE_NAME = "tarjeta-david-v13";
+const CACHE_NAME = "tarjeta-david-v15";
 const FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=13",
+  "./styles.css?v=15",
   "./app.js",
   "./manifest.webmanifest",
   "./david-perez-fernandez.vcf",
