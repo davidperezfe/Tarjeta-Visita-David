@@ -1,8 +1,8 @@
-const CACHE_NAME = "tarjeta-david-v10";
+const CACHE_NAME = "tarjeta-david-v11";
 const FILES = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=11",
   "./app.js",
   "./manifest.webmanifest",
   "./david-perez-fernandez.vcf",
@@ -36,7 +36,7 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then(response => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
