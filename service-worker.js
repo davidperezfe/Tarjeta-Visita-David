@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarjeta-david-v5";
+const CACHE_NAME = "tarjeta-david-v6";
 const FILES = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const FILES = [
   "./manifest.webmanifest",
   "./david-perez-fernandez.vcf",
   "./assets/foto-david.jpg",
-  "./assets/logo-mbt-climate.png",
+  "./assets/logo-mbt-climate.svg",
   "./assets/qr-contacto.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
