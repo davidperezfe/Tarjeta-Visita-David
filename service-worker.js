@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarjeta-david-v8";
+const CACHE_NAME = "tarjeta-david-v9";
 const FILES = [
   "./",
   "./index.html",
