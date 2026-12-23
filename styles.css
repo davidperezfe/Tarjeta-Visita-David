@@ -94,7 +94,7 @@ h1 {
 
 .brands img {
   display: block;
-  width: min(100%, 345px);
+  width: min(100%, 200px);
   height: auto;
 }
 
