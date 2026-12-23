@@ -52,8 +52,8 @@ button {
 
 /* Portrait reduced by 10% relative to v9. */
 .portrait {
-  width: 279.936px;
-  height: 279.936px;
+  width: 251.9424px;
+  height: 251.9424px;
   display: block;
   object-fit: cover;
   object-position: 50% 18%;
@@ -162,8 +162,8 @@ h1 {
 }
 
 .qr-wrap {
-  width: 259.6px;
-  height: 259.6px;
+  width: 285.56px;
+  height: 285.56px;
   margin: 36px auto 0;
   padding: 17.6px;
   border-radius: 16px;
@@ -191,8 +191,8 @@ h1 {
   }
 
   .portrait {
-    width: 259.2px;
-    height: 259.2px;
+    width: 233.28px;
+    height: 233.28px;
   }
 
   .role,
@@ -201,8 +201,8 @@ h1 {
   }
 
   .qr-wrap {
-    width: 242px;
-    height: 242px;
+    width: 266.2px;
+    height: 266.2px;
   }
 }
 
@@ -215,33 +215,33 @@ h1 {
 /* Compact mobile layout; retain the logo's native aspect ratio. */
 @media (max-width: 699px) {
   .card { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-  .portrait { width: 279.936px; height: 279.936px; }
+  .portrait { width: 251.9424px; height: 251.9424px; }
   h1 { margin-top: 13px; font-size: clamp(24px, 7vw, 30px); }
   .role { margin-top: 8px; font-size: 18px; line-height: 1.3; }
   .divider { margin: 15px 0; }
   .contact { margin-top: 18px; gap: 10px; }
   .contact a { font-size: 18px; line-height: 1.3; }
   .share-button { margin-top: 18px; min-height: 48px; font-size: 17px; }
-  .qr-wrap { width: clamp(84.48px, 12.672svh, 105.6px); height: clamp(84.48px, 12.672svh, 105.6px); margin-top: 15px; padding: 7.04px; }
+  .qr-wrap { width: clamp(92.928px, 13.9392svh, 116.16px); height: clamp(92.928px, 13.9392svh, 116.16px); margin-top: 15px; padding: 7.04px; }
   .status:empty { display: none; }
 }
 .brands img { width: min(100%, 240px); height: auto; object-fit: contain; }
 .brands img { width: min(100%, 156.6px); height: auto; aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 699px) and (max-height: 780px) {
- .portrait { width: 279.936px; height: 279.936px; }
+ .portrait { width: 251.9424px; height: 251.9424px; }
  .divider { margin: 12px 0; }
  .contact { margin-top: 14px; gap: 8px; }
- .qr-wrap { width: 91.52px; height: 91.52px; margin-top: 12px; }
+ .qr-wrap { width: 100.672px; height: 100.672px; margin-top: 12px; }
  .share-button { margin-top: 14px; }
 }
 
 /* Adjusted portrait on narrow screens. */
-@media (max-width: 370px) { .portrait { width: 259.2px; height: 259.2px; } }
-@media (min-width: 700px) { .qr-wrap { width: 126.72px; height: 126.72px; padding: 8.448px; } }
+@media (max-width: 370px) { .portrait { width: 233.28px; height: 233.28px; } }
+@media (min-width: 700px) { .qr-wrap { width: 139.392px; height: 139.392px; padding: 8.448px; } }
 
 /* Keep the portrait within the available width on very narrow screens. */
 .portrait { max-width: 100%; height: auto; aspect-ratio: 1 / 1; }
 
 /* Final dimensions */
-.portrait { width: min(100%, 279.936px); height: auto; aspect-ratio: 1 / 1; }
-@media (max-width: 370px) { .portrait { width: min(100%, 259.2px); } }
+.portrait { width: min(100%, 251.9424px); height: auto; aspect-ratio: 1 / 1; }
+@media (max-width: 370px) { .portrait { width: min(100%, 233.28px); } }
